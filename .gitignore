@@ -1,0 +1,8 @@
+server/.env
+server/.venv/
+server/__pycache__/
+server/data/
+client/build/
+
+# Private deployment secrets
+deployment_secrets.txt

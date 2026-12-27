@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: software-hub-licensing
+    runtime: python
+    region: frankfurt
+    plan: starter
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: software-hub-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_USERNAME
+        value: developer
+      - key: MAX_PACKAGE_BYTES
+        value: 524288000
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: LICENSE_ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
